@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>bRasa POS - Manajemen Produk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dce9ff;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            background: rgba(248, 249, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(141, 113, 101, 0.1);
+        }
+        /* Custom scrollbar hide for filter bar */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#111c2d",
+                      "on-primary-container": "#fffbff",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary-fixed": "#e0e3e5",
+                      "background": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#a33e00",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#d5e0f8",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-secondary-container": "#586377",
+                      "surface": "#f8f9ff",
+                      "on-surface": "#0b1c30",
+                      "on-background": "#0b1c30",
+                      "on-tertiary-container": "#fbfdff",
+                      "secondary": "#545f73",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#ffdbcd",
+                      "tertiary": "#595c5e",
+                      "inverse-primary": "#ffb596",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#bcc7de",
+                      "surface-dim": "#cbdbf5",
+                      "on-surface-variant": "#594137",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-high": "#dce9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary": "#9f3d00",
+                      "on-primary-fixed-variant": "#7c2e00",
+                      "inverse-surface": "#213145",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#d8e3fb",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#e1bfb2",
+                      "surface-container": "#e5eeff",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-fixed-variant": "#3c475a",
+                      "primary-container": "#c74e00",
+                      "primary-fixed-dim": "#ffb596",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "tertiary-container": "#727577",
+                      "outline": "#8d7165",
+                      "on-primary-fixed": "#360f00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "touch-target-min": "44px",
+                      "unit": "4px",
+                      "container-max": "1440px",
+                      "margin-edge": "24px",
+                      "gutter-md": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "title-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "numeric-pos": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "numeric-pos": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-6 h-16 fixed top-0 z-50 bg-surface-container-high shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-headline-md">restaurant</span>
+<h1 class="text-headline-lg-mobile font-bold text-primary">bRasa POS</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-all active:scale-90 duration-150 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="hidden lg:flex flex-col h-full w-72 fixed left-0 top-0 py-4 pt-20 space-y-2 bg-surface-container-low border-r border-outline-variant z-40">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a head chef" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYfsVstTk_pKfuAUvp5RQmOYuNyjLwflQuPXG859B0xQ-iFofJ41KMW0jZPS470a4WAwDyP6rrOsb2hGJqLaz7hW6L8gpshDQWX6vUyQY7-oB8FhQwgsHc8SnNHjQSfs5GLNkFM2BSRhAyJnHYXPltJr8RVi1FwoTGQBADIQ4oikMVMB7t06MtQnUPV7T1lYp9rISezJjMVhi8vCJ8fWL_sHK5Qr-RuMXWu6ljCv9-3j8pGF6wxA1X6Q"/>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Alex Chen</p>
+<p class="text-body-md font-body-md text-secondary">Kepala Koki</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-4 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-title-md text-title-md">Kasir</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-title-md text-title-md">Pesanan</span>
+</a>
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-full mx-2 px-4 py-3 transition-all duration-200" href="#">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">inventory</span>
+<span class="font-title-md text-title-md">Inventaris</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-title-md text-title-md">Analitik</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-72 pt-24 pb-32 px-6 lg:px-10">
+<div class="max-w-7xl mx-auto">
+<!-- Product Header & Stats -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-2">Manajemen Produk</h2>
+<p class="text-body-lg font-body-lg text-secondary">Kelola item menu, level stok, dan harga di semua kategori.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-high px-6 py-4 rounded-xl border border-outline-variant/30 flex items-center gap-4">
+<div class="bg-primary/10 p-3 rounded-full text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-secondary uppercase tracking-wider">TOTAL PRODUK</p>
+<p class="text-numeric-pos font-numeric-pos text-on-surface">142 Item</p>
+</div>
+</div>
+<div class="bg-surface-container-high px-6 py-4 rounded-xl border border-outline-variant/30 flex items-center gap-4">
+<div class="bg-error/10 p-3 rounded-full text-error">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-secondary uppercase tracking-wider">STOK MENIPIS</p>
+<p class="text-numeric-pos font-numeric-pos text-error">8 Item</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Search and Filter Bar -->
+<section class="glass-panel rounded-2xl p-4 mb-8 flex flex-col lg:flex-row gap-4 shadow-sm items-center">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container border-2 border-transparent focus:border-primary focus:ring-0 rounded-xl pl-12 pr-4 py-3 text-body-lg transition-all" id="productSearch" placeholder="Cari berdasarkan nama, SKU, atau kategori" type="text"/>
+</div>
+<div class="flex gap-2 w-full lg:w-auto overflow-x-auto pb-2 lg:pb-0 scrollbar-hide">
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-on-surface-variant rounded-xl font-label-md hover:bg-outline-variant/20 active:scale-95 transition-all whitespace-nowrap" onclick="filterAction('Kategori')">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                    Semua Kategori
+                </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-on-surface-variant rounded-xl font-label-md hover:bg-outline-variant/20 active:scale-95 transition-all whitespace-nowrap" onclick="filterAction('Urutkan')">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+                    Urutkan: Terbaru
+                </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-on-surface-variant rounded-xl font-label-md hover:bg-outline-variant/20 active:scale-95 transition-all whitespace-nowrap" onclick="filterAction('Stok')">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+                    Status Stok
+                </button>
+</div>
+</section>
+<!-- Product Table -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead class="bg-surface-container-high border-b border-outline-variant/20">
+<tr>
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase tracking-widest">INFO PRODUK</th>
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase tracking-widest">SKU</th>
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase tracking-widest">KATEGORI</th>
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase tracking-widest">Harga</th>
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase tracking-widest">Level Stok</th>
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase tracking-widest">Ketersediaan</th>
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase tracking-widest">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10" id="productTableBody">
+<!-- Item 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A gourmet wagyu beef burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoBuxse3Tsc1HDnLZu0FrGzdSX13TSdjkmnOWy5vy3REukgMfjflzm_m4YRayrlFi0C5jaYjcFRb9vPVRRVg6IF4uWmBSBV-HN_1niqn_cFWOQ4qydGwvhVRFdI7yJDs6bhkpYFVop1N_6dyRITPi_wDJWH64U-DJ18foNLbO7VqWy-PX_41FrBS6PgyrJBGmNAVIYvPKeeF2JUzuzUu72sI1HneldE4ILkRTUKR8qhV57ZUex0x1arw"/>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Signature Wagyu Burger</p>
+<p class="text-body-md text-secondary">Pilihan Bebas Gluten</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-mono text-on-surface-variant">BUR-001</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-md">Main Course</span>
+</td>
+<td class="px-6 py-4 text-numeric-pos font-numeric-pos">$24.50</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full max-w-[80px]">
+<div class="h-full bg-primary rounded-full w-[85%]"></div>
+</div>
+<span class="text-body-md font-semibold text-on-surface">42 unit</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer status-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-error hover:bg-error/10 active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Truffle wild risotto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAexrXsOp1_ZuA2O5_HVnCGogDEaJeKKgVWSGS_6ZSf3qcj6-j9WtAHEomoxDYGoE1L03Wg1w-l9Qr1ZGAj_JcND0qoiV-bQR-wbDK6VFsA7f_Fu7-CfnIl2DQiZeoriIJmNswecDyvr9KXAWq0T_TO47DMWIuCX-4g6CzIFzMoDRnLUvLQpERtO7LO27s89cYVv1sWygYhHJuaR6pOy0H2YZXRwrZEm82rF03QfWsBSRy9XuqEMA-qcg"/>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Truffle Wild Risotto</p>
+<p class="text-body-md text-secondary">Pilihan Vegetarian</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-mono text-on-surface-variant">RIS-042</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-md">Sides</span>
+</td>
+<td class="px-6 py-4 text-numeric-pos font-numeric-pos">$18.00</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full max-w-[80px]">
+<div class="h-full bg-error rounded-full w-[15%]"></div>
+</div>
+<span class="text-body-md font-semibold text-error">4 unit</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer status-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-error hover:bg-error/10 active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Spiced Berry Fizz cocktail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9n6E-JoN9-ezLCWa6x_dAQoDJGg_fH9CFCqRdPJ-csLxeaMIddL6higRPs80dPYfQ_cTigRMCC8bRikMBbqDpKqjLLfVTqCeYKou0qhle-Klj3kRZULBeygsWimfja3MbW3S72jXIzDZmPXrUON0jNEB8vHfPjhXlhPYKQWeRDM0YMsTDuNUEiZxuKt2Cbqxy6aAdBAAP57YfK7m35mfyvVBdMeu2uPE2fRRJuwy-u3sf9OiEkLKcpQ"/>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Spiced Berry Fizz</p>
+<p class="text-body-md text-secondary">Spesialisasi Rumah</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-mono text-on-surface-variant">DRK-109</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-md">Beverages</span>
+</td>
+<td class="px-6 py-4 text-numeric-pos font-numeric-pos">$12.00</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full max-w-[80px]">
+<div class="h-full bg-primary rounded-full w-[95%]"></div>
+</div>
+<span class="text-body-md font-semibold text-on-surface">112 unit</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer status-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-error hover:bg-error/10 active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Item 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Lava fondant cake" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3wpBflvRQxM5xcuWoV701FOkGwASkHSDgEGW83xcZoo4wDlD2EQIvynxwl5u5Q_CGMurHXNIA40J3Gy_HRxIiexkj8zeK0ZCBE92zacjD9Yv8eqlI7PRdLplXsHrRvRCshppUt7SK1iIPrvPV5tLkwxYMXphcWQAlIr8NXIUx2F8YaHWS--PR-8drPw_yF--wQRfv2vRAf7Q9fVzi2CG4HUIHGewgCTYOPh737RXgINHAi5ZXVdwZyQ"/>
+</div>
+<div>
+<p class="text-title-md font-title-md text-on-surface">Lava Fondant</p>
+<p class="text-body-md text-secondary">Pencuci Mulut Premium</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-mono text-on-surface-variant">DES-023</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-md">Desserts</span>
+</td>
+<td class="px-6 py-4 text-numeric-pos font-numeric-pos">$14.00</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full max-w-[80px]">
+<div class="h-full bg-primary rounded-full w-[60%]"></div>
+</div>
+<span class="text-body-md font-semibold text-on-surface">24 unit</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer status-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-error hover:bg-error/10 active:scale-90 rounded-lg transition-all"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-high/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-body-md text-secondary">Menampilkan 1 sampai 10 dari 142 entri</p>
+<div class="flex gap-2" id="pagination">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-90 disabled:opacity-30" disabled="" onclick="handlePagination(this)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="pagination-btn w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-title-md transition-all active:scale-90" onclick="handlePagination(this)">1</button>
+<button class="pagination-btn w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-90 font-title-md text-on-surface-variant" onclick="handlePagination(this)">2</button>
+<button class="pagination-btn w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-90 font-title-md text-on-surface-variant" onclick="handlePagination(this)">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-90" onclick="handlePagination(this)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-8 bottom-28 lg:bottom-12 w-16 h-16 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group" onclick="addNewProduct()">
+<span class="material-symbols-outlined text-[32px] group-hover:rotate-90 transition-transform duration-300">add</span>
+<span class="absolute right-full mr-4 bg-on-secondary-fixed text-white px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap text-title-md shadow-lg">Tambah Produk Baru</span>
+</button>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface-container rounded-t-xl border-t border-outline-variant shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="text-label-md font-label-md">POS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dasbor</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-md font-label-md">Produk</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Pengaturan</span>
+</a>
+</nav>
+<!-- JavaScript Integration -->
+<script>
+    // 1. Real-time search filtering
+    const searchInput = document.getElementById('productSearch');
+    const tableBody = document.getElementById('productTableBody');
+    
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const rows = tableBody.querySelectorAll('tr');
+        
+        rows.forEach(row => {
+            const rowText = row.innerText.toLowerCase();
+            if (rowText.includes(query)) {
+                row.style.display = '';
+                // Optional: add a subtle highlight/fade-in animation
+                row.classList.add('animate-fade-in');
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+
+    // 2. Click handlers for Filters
+    function filterAction(type) {
+        console.log(`Filtering by: ${type}`);
+        // Simple alert for demonstration as per requirement
+        alert(`Buka menu filter: ${type}`);
+    }
+
+    // 3. Pagination interactivity
+    function handlePagination(btn) {
+        if (btn.classList.contains('pagination-btn')) {
+            // Remove active classes from all
+            document.querySelectorAll('.pagination-btn').forEach(b => {
+                b.classList.remove('bg-primary', 'text-on-primary');
+                b.classList.add('border', 'border-outline-variant', 'text-on-surface-variant');
+            });
+            // Add active class to clicked
+            btn.classList.remove('border', 'border-outline-variant', 'text-on-surface-variant');
+            btn.classList.add('bg-primary', 'text-on-primary');
+        }
+        console.log('Navigating page...');
+    }
+
+    // 4. FAB Action
+    function addNewProduct() {
+        console.log('Tambah Produk triggered');
+        alert('Membuka modal Tambah Produk Baru...');
+    }
+
+    // 6. Status Toggle logic (Visual state change)
+    document.querySelectorAll('.status-toggle').forEach(toggle => {
+        toggle.addEventListener('change', (e) => {
+            const row = e.target.closest('tr');
+            if (!e.target.checked) {
+                row.style.opacity = '0.5';
+                row.style.filter = 'grayscale(0.6)';
+            } else {
+                row.style.opacity = '1';
+                row.style.filter = 'none';
+            }
+            console.log(`Produk ketersediaan: ${e.target.checked ? 'Tersedia' : 'Habis'}`);
+        });
+        
+        // Initial state check
+        if (!toggle.checked) {
+            const row = toggle.closest('tr');
+            row.style.opacity = '0.5';
+            row.style.filter = 'grayscale(0.6)';
+        }
+    });
+
+    // Add CSS class for search result animation
+    const style = document.createElement('style');
+    style.innerHTML = `
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+</body></html>
